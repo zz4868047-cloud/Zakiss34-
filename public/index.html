@@ -409,6 +409,46 @@
   .empty-state { text-align: center; color: var(--muted); padding: 26px; font-size: 0.9rem; }
   .mono { font-family: ui-monospace, SFMono-Regular, monospace; direction: ltr; display: inline-block; }
   .hidden-input { display: none; }
+  .health-bar-track {
+    width: 100%;
+    height: 10px;
+    background: #081222;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .health-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan-dim), var(--cyan), var(--green));
+    transition: width 0.3s ease;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    border: 1px solid var(--border-bright);
+    background: #0c192d;
+    color: var(--muted);
+  }
+  .tag-high { border-color: rgba(255, 190, 85, 0.55); color: var(--amber); }
+  .tag-mid { border-color: rgba(66, 217, 255, 0.5); color: var(--cyan); }
+  .tag-adv { border-color: rgba(167, 139, 250, 0.55); color: #c4b5fd; }
+  .tag-impl { border-color: rgba(66, 230, 164, 0.55); color: var(--green); }
+  .tag-queued { border-color: rgba(66, 217, 255, 0.65); color: #a5f3fc; background: rgba(10, 125, 166, 0.25); }
+  .selftest-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(7, 12, 22, 0.55);
+    border: 1px solid var(--border);
+    font-size: 0.84rem;
+  }
 </style>
 </head>
 <body>
@@ -432,8 +472,10 @@
 
 <nav class="tabs" role="tablist">
   <button class="tab-btn active" data-tab="chat">المحادثة الذكية</button>
+  <button class="tab-btn" data-tab="evolution">خوارزمية التطور المستقل</button>
   <button class="tab-btn" data-tab="learn">محرك التعلم السريع</button>
   <button class="tab-btn" data-tab="memory">خزنة الذاكرة والمعرفة</button>
+  <button class="tab-btn" data-tab="roadmap">الاقتراحات والصحة والموزّع</button>
   <button class="tab-btn" data-tab="providers">المزودون والتشخيص</button>
 </nav>
 
@@ -465,6 +507,65 @@
       <textarea id="prompt-input" placeholder="اكتب سؤالك أو مهمتك إلى OMNI... (Enter للإرسال، Shift+Enter لسطر جديد)" required></textarea>
       <button type="submit" class="btn" id="btn-send">إرسال</button>
     </form>
+  </section>
+
+  <!-- TAB 1.5: AUTONOMOUS EVOLUTION -->
+  <section id="view-evolution" class="view">
+    <div class="card">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px">
+        <div>
+          <h3 style="margin:0">المُجدوِل الذاتي اليومي وخوارزمية التطور</h3>
+          <small class="muted">يدير 6 مراحل مستقلة (مهندس ← باحث ← مولّف ← ناقد مستقل ← مطوّر إرشادات ← موحّد ذاكرة) مع ضوابط أمان لحماية الحصة والموثوقية.</small>
+        </div>
+        <span id="evo-sched-badge" class="status-warn">جاري التحميل...</span>
+      </div>
+      <div class="row-wrap" style="margin-bottom:10px">
+        <label class="toggle">
+          <input type="checkbox" id="evo-enabled" checked>
+          <span>تفعيل التطور التلقائي المستمر</span>
+        </label>
+        <select id="evo-interval" title="الفاصل الزمني">
+          <option value="15">كل 15 دقيقة</option>
+          <option value="30">كل 30 دقيقة</option>
+          <option value="60">كل ساعة</option>
+          <option value="180">كل 3 ساعات</option>
+          <option value="360">كل 6 ساعات</option>
+          <option value="1440">يومياً (كل 24 ساعة)</option>
+        </select>
+        <select id="evo-daily-limit" title="الحد اليومي لحماية الحصة">
+          <option value="10">حد يومي: 10 دورات</option>
+          <option value="24">حد يومي: 24 دورة</option>
+          <option value="50">حد يومي: 50 دورة</option>
+          <option value="100">حد يومي: 100 دورة</option>
+          <option value="250">حد يومي: 250 دورة</option>
+        </select>
+        <label class="toggle">
+          <input type="checkbox" id="evo-web" checked>
+          <span>بحث ويب موثق</span>
+        </label>
+        <button type="button" class="btn btn-secondary" id="btn-save-sched">حفظ الجدولة</button>
+      </div>
+      <div class="row-wrap">
+        <input type="text" id="evo-topic" style="flex:1;min-width:220px" placeholder="هدف محدد لدورة التطور (اختياري — اتركه فارغاً ليختار المهندس الفجوة الأهم)...">
+        <button type="button" class="btn" id="btn-run-evo">تنفيذ دورة تطور كاملة الآن</button>
+      </div>
+      <div class="muted" id="evo-sched-info" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h3>توزيع الأدوار والخطط على النماذج (التوجيه التكيّفي)</h3>
+      <div id="evo-roles" class="grid-2"></div>
+    </div>
+
+    <div class="card">
+      <h3>الإرشادات المتطورة للوكلاء (إصدارات قابلة للتراجع)</h3>
+      <div id="evo-playbooks" class="grid-2"></div>
+    </div>
+
+    <div class="card">
+      <h3>سجل دورات التطور الكاملة</h3>
+      <div id="evo-cycles" class="list-stack"></div>
+    </div>
   </section>
 
   <!-- TAB 2: RAPID LEARNING -->
@@ -541,6 +642,7 @@
           <button type="button" class="btn btn-secondary" id="btn-mem-refresh">بحث</button>
         </div>
         <div class="row-wrap">
+          <button type="button" class="btn btn-secondary" id="btn-consolidate">تنظيف وتوحيد الذاكرة</button>
           <button type="button" class="btn btn-secondary" id="btn-export">تصدير JSON</button>
           <button type="button" class="btn btn-secondary" id="btn-import">استيراد JSON</button>
           <input type="file" id="import-file" accept=".json,application/json" class="hidden-input">
@@ -550,7 +652,105 @@
     </div>
   </section>
 
-  <!-- TAB 4: PROVIDERS & DIAGNOSTICS -->
+  <!-- TAB 4: ROADMAP, HEALTH & AUTHORIZED WORKERS -->
+  <section id="view-roadmap" class="view">
+    <div class="card">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:8px">
+        <div>
+          <h3 style="margin:0">الصحة الذاتية والصيانة التلقائية والنسخ الاحتياطي</h3>
+          <small class="muted">يراقب المحرك جودة الذاكرة، التخزين المؤقت الدلالي، والنسخ الاحتياطية الدوّارة (آخر 5 نسخ) ويجري صيانة تلقائية كل 3 دورات مجدولة.</small>
+        </div>
+        <strong id="health-score-label" class="status-ok">0 / 100</strong>
+      </div>
+      <div class="health-bar-track"><div id="health-bar-fill" class="health-bar-fill" style="width:0%"></div></div>
+      <div class="grid-4" id="health-metrics" style="margin-top:12px"></div>
+      <div class="row-wrap" style="margin-top:12px">
+        <button type="button" class="btn btn-success" id="btn-run-maint">تشغيل الصيانة الذاتية</button>
+        <button type="button" class="btn" id="btn-run-selftest">فحص ذاتي (Self-Test)</button>
+        <button type="button" class="btn btn-secondary" id="btn-create-backup">إنشاء نسخة احتياطية الآن</button>
+        <button type="button" class="btn btn-danger" id="btn-clear-cache">مسح التخزين المؤقت</button>
+      </div>
+      <div id="selftest-results" class="list-stack" style="margin-top:12px"></div>
+      <div style="margin-top:12px">
+        <div class="muted" style="margin-bottom:6px">أحدث النسخ الاحتياطية التلقائية واليدوية:</div>
+        <div id="backups-list" class="list-stack"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px">
+        <div>
+          <h3 style="margin:0">خارطة الطريق والاقتراحات (24 مدمجة + توليد بالذكاء الاصطناعي)</h3>
+          <small class="muted">اضغط «إضافة لخطة التطور» لتحويل أي اقتراح إلى هدف مباشر يبحثه ويتعلمه OMNI في دوراته القادمة.</small>
+        </div>
+        <span class="muted" id="sugg-count-label"></span>
+      </div>
+      <div class="row-wrap" style="margin-bottom:10px">
+        <select id="sugg-category">
+          <option value="all">جميع التصنيفات</option>
+          <option value="السرعة والأداء">السرعة والأداء</option>
+          <option value="الذاكرة والمعرفة">الذاكرة والمعرفة</option>
+          <option value="الذكاء والتقييم الذاتي">الذكاء والتقييم الذاتي</option>
+          <option value="البحث والمصادر">البحث والمصادر</option>
+          <option value="الموثوقية والتشغيل">الموثوقية والتشغيل</option>
+          <option value="التوسع الموزّع الشرعي">التوسع الموزّع الشرعي</option>
+        </select>
+        <select id="sugg-status">
+          <option value="all">كل الحالات</option>
+          <option value="proposed">مقترح</option>
+          <option value="queued">قيد الانتظار في التطور</option>
+          <option value="implemented">مطبّق فعلياً</option>
+        </select>
+        <button type="button" class="btn btn-secondary" id="btn-sugg-refresh">تحديث</button>
+      </div>
+      <div class="row-wrap" style="margin-bottom:12px">
+        <input type="text" id="sugg-focus" style="flex:1;min-width:220px" placeholder="مجال تركيز لتوليد اقتراحات جديدة (اختياري، مثل: تسريع الاسترجاع أو جودة البحث)...">
+        <button type="button" class="btn" id="btn-sugg-generate">توليد اقتراحات جديدة بالذكاء الاصطناعي</button>
+      </div>
+      <div id="suggestions-list" class="list-stack"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:6px">العمّال الموزّعون المصرّح بهم وطابور المهام</h3>
+      <p class="muted" style="margin-top:0">سجّل هنا فقط الخوادم أو النسخ العاملة التي تملكها وتصرح بها للعمل مع عقل OMNI الموحّد (لا يقوم النظام بإنشاء حسابات أو النشر خارجياً بدون تصريح).</p>
+      <div class="grid-2">
+        <div>
+          <div class="row-wrap" style="margin-bottom:8px">
+            <input type="text" id="worker-name" style="flex:1;min-width:140px" placeholder="اسم العامل (مثل: worker-eu-1)">
+            <select id="worker-role">
+              <option value="general">عام</option>
+              <option value="research">بحث وتلخيص</option>
+              <option value="indexing">فهرسة دلالية</option>
+              <option value="critic">تقييم ونقد</option>
+            </select>
+          </div>
+          <div class="row-wrap" style="margin-bottom:10px">
+            <input type="text" id="worker-endpoint" style="flex:1;min-width:200px" placeholder="عنوان HTTPS للخادم المصرّح به (اختياري)">
+            <button type="button" class="btn" id="btn-add-worker">تسجيل عامل</button>
+          </div>
+          <div id="workers-list" class="list-stack"></div>
+        </div>
+        <div>
+          <div class="row-wrap" style="margin-bottom:8px">
+            <input type="text" id="task-title" style="flex:1;min-width:160px" placeholder="عنوان المهمة في الطابور">
+            <select id="task-kind">
+              <option value="research">بحث</option>
+              <option value="summarize">تلخيص</option>
+              <option value="index">فهرسة</option>
+              <option value="verify">تحقق</option>
+            </select>
+          </div>
+          <div class="row-wrap" style="margin-bottom:10px">
+            <input type="text" id="task-payload" style="flex:1;min-width:200px" placeholder="تفاصيل المهمة أو الرابط (اختياري)">
+            <button type="button" class="btn btn-secondary" id="btn-add-task">إضافة للطابور</button>
+          </div>
+          <div id="tasks-list" class="list-stack"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PROVIDERS & DIAGNOSTICS -->
   <section id="view-providers" class="view">
     <div class="grid-4" id="metrics-grid"></div>
 
@@ -598,8 +798,10 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.add('active');
     const target = btn.dataset.tab;
     document.getElementById('view-' + target).classList.add('active');
+    if (target === 'evolution') loadEvolution();
     if (target === 'learn') loadLearning();
     if (target === 'memory') loadMemory();
+    if (target === 'roadmap') loadRoadmap();
     if (target === 'providers') loadProviders();
   });
 });
@@ -629,7 +831,7 @@ async function refreshStatus() {
     document.getElementById('hdr-providers').textContent = d.providers.length ? d.providers.join(', ') : 'لا يوجد';
     document.getElementById('hdr-memories').textContent = d.memories ?? 0;
     document.getElementById('hdr-verified').textContent = d.verifiedMemories ?? 0;
-    document.getElementById('hdr-cycles').textContent = d.learningCycles ?? 0;
+    document.getElementById('hdr-cycles').textContent = (d.learningCycles ?? 0) + (d.evolutionCycles ?? 0);
     return d;
   } catch {
     document.getElementById('hdr-status').textContent = 'غير متصل';
@@ -674,6 +876,14 @@ function appendAiMsg(data) {
   }
   if (typeof data.learned_items === 'number' && data.learned_items > 0) {
     metaParts.push(el('span', { class: 'meta-green', text: '+ تم تعلم ' + data.learned_items + ' حقائق' }));
+  }
+  if (data.cacheHit) {
+    const pct = data.cacheSimilarity ? Math.round(data.cacheSimilarity * 100) : 100;
+    metaParts.push(el('span', { class: 'tag tag-impl', text: 'من التخزين المؤقت الدلالي — تشابه ' + pct + '%' }));
+  }
+  if (data.complexity) {
+    const cMap = { simple: 'مسار سريع (بسيط)', standard: 'قياسي', deep: 'استدلال عميق' };
+    metaParts.push(el('span', { class: 'tag ' + (data.complexity === 'deep' ? 'tag-adv' : 'tag-mid'), text: cMap[data.complexity] || data.complexity }));
   }
   if (data.grounded) {
     metaParts.push(el('span', { class: 'meta-green', text: 'مستند إلى بحث الويب' }));
@@ -811,6 +1021,157 @@ chatForm.addEventListener('submit', async (e) => {
     btnSend.disabled = false;
     promptInput.focus();
   }
+});
+
+// ---------------- AUTONOMOUS EVOLUTION ----------------
+const SCHED_LABELS = {
+  idle: 'جاهز',
+  scheduled: 'مجدول ويعمل تلقائياً',
+  running: 'دورة تطور قيد التنفيذ الآن',
+  paused: 'متوقف يدوياً',
+  waiting_for_provider: 'بانتظار ربط مفتاح مزوّد في Settings > Secrets',
+  daily_limit_reached: 'وصل إلى الحد اليومي لحماية الحصة',
+  error_backoff: 'تراجع مؤقت بعد خطأ',
+};
+
+async function loadEvolution() {
+  try {
+    const r = await fetch('/api/evolution/status');
+    const d = await r.json();
+    if (!d.ok) return;
+    const s = d.scheduler || {};
+    document.getElementById('evo-enabled').checked = Boolean(s.enabled);
+    document.getElementById('evo-interval').value = String(s.intervalMinutes || 60);
+    document.getElementById('evo-daily-limit').value = String(s.dailyLimit || 24);
+    document.getElementById('evo-web').checked = s.useWebSearch !== false;
+
+    const badge = document.getElementById('evo-sched-badge');
+    badge.textContent = SCHED_LABELS[s.status] || s.status;
+    badge.className = s.status === 'scheduled' || s.status === 'running' ? 'status-ok' : (s.status === 'error_backoff' ? 'status-err' : 'status-warn');
+
+    const infoParts = ['دورات اليوم: ' + (s.runsToday || 0) + ' / ' + (s.dailyLimit || 24)];
+    if (s.lastRunAt) infoParts.push('آخر دورة: ' + s.lastRunAt.slice(0, 19).replace('T', ' '));
+    if (s.nextRunAt) infoParts.push('الدورة القادمة: ' + s.nextRunAt.slice(11, 19) + ' UTC');
+    if (s.lastError) infoParts.push('آخر خطأ: ' + s.lastError);
+    document.getElementById('evo-sched-info').textContent = infoParts.join(' • ');
+
+    const rolesEl = document.getElementById('evo-roles');
+    rolesEl.innerHTML = '';
+    for (const role of d.blueprint?.roles || []) {
+      rolesEl.appendChild(el('div', { class: 'item-card' + (role.assignedProvider ? ' verified' : '') }, [
+        el('div', { class: 'item-header' }, [
+          el('strong', { style: 'color:#42d9ff', text: role.name }),
+          el('span', { class: 'mono', text: role.assignedProvider ? (role.assignedProvider + ' / ' + role.assignedModel) : 'غير متصل' }),
+        ]),
+        el('div', { class: 'item-content', text: role.goal }),
+        el('div', { class: 'muted', style: 'margin-top:4px', text: 'الأمر: ' + role.directive }),
+      ]));
+    }
+
+    const pbEl = document.getElementById('evo-playbooks');
+    pbEl.innerHTML = '';
+    const playbooks = d.blueprint?.playbooks || {};
+    for (const [agent, pb] of Object.entries(playbooks)) {
+      const hasHistory = Array.isArray(pb.history) && pb.history.length > 0;
+      const rollbackBtn = el('button', {
+        type: 'button',
+        class: 'act-btn',
+        text: 'تراجع للنسخة السابقة',
+        onclick: async () => {
+          const res = await fetch('/api/playbooks/' + encodeURIComponent(agent) + '/rollback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+          if (res.ok) { showToast('تم استعادة النسخة السابقة للوكيل ' + agent); loadEvolution(); }
+        },
+      });
+      if (!hasHistory) rollbackBtn.disabled = true;
+
+      pbEl.appendChild(el('div', { class: 'item-card' + (pb.version > 1 ? ' verified' : '') }, [
+        el('div', { class: 'item-header' }, [
+          el('strong', { style: 'color:#eaf3ff', text: agent + ' — v' + pb.version }),
+          rollbackBtn,
+        ]),
+        el('div', { class: 'item-content', text: pb.content }),
+        pb.lastReason ? el('div', { class: 'muted', style: 'margin-top:6px', text: 'آخر ترقية: ' + pb.lastReason }) : null,
+      ]));
+    }
+
+    const cycEl = document.getElementById('evo-cycles');
+    cycEl.innerHTML = '';
+    if (!d.cycles || d.cycles.length === 0) {
+      cycEl.appendChild(el('div', { class: 'empty-state', text: 'لم تبدأ أي دورة تطور بعد. بمجرد ربط مفتاح Gemini ستعمل الخوارزمية تلقائياً أو عند الضغط على «تنفيذ دورة تطور كاملة الآن».' }));
+    } else {
+      for (const c of d.cycles) {
+        const card = el('div', { class: 'item-card verified' }, [
+          el('div', { class: 'item-header' }, [
+            el('strong', { style: 'color:#42d9ff', text: '[' + c.trigger + '] ' + c.objective }),
+            el('span', { text: '+' + c.factsAdded + ' معتمدة / ' + (c.factsRejected || 0) + ' مرفوضة / جودة ' + Math.round((c.overallQuality || 0.8) * 100) + '% • ' + (c.durationMs / 1000).toFixed(1) + 'ث' }),
+          ]),
+          el('div', { class: 'item-content', text: c.summary || '' }),
+          c.playbookUpgrade ? el('div', { class: 'meta-green', style: 'margin-top:6px', text: 'ترقية إرشادات الوكيل: ' + c.playbookUpgrade.agent + ' → v' + c.playbookUpgrade.version }) : null,
+        ]);
+        if (Array.isArray(c.stages) && c.stages.length > 0) {
+          const det = el('details', { class: 'msg-details' }, [
+            el('summary', { text: 'تفاصيل المراحل الست (' + c.stages.length + ')' }),
+          ]);
+          for (const st of c.stages) {
+            det.appendChild(el('div', { class: 'recalled-item', text: st.stage + ' [' + (st.provider || '-') + '] (' + st.status + '): ' + st.summary }));
+          }
+          card.appendChild(det);
+        }
+        cycEl.appendChild(card);
+      }
+    }
+  } catch {
+    showToast('تعذر تحميل حالة التطور');
+  }
+}
+
+document.getElementById('btn-save-sched').addEventListener('click', async () => {
+  const payload = {
+    enabled: document.getElementById('evo-enabled').checked,
+    intervalMinutes: Number(document.getElementById('evo-interval').value),
+    dailyLimit: Number(document.getElementById('evo-daily-limit').value),
+    useWebSearch: document.getElementById('evo-web').checked,
+  };
+  const r = await fetch('/api/evolution/scheduler', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (r.ok) { showToast('تم تحديث إعدادات الجدولة التلقائية.'); loadEvolution(); refreshStatus(); }
+});
+
+document.getElementById('btn-run-evo').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-run-evo');
+  btn.disabled = true;
+  btn.textContent = 'جاري تنفيذ المراحل الست...';
+  try {
+    const r = await fetch('/api/evolution/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        topic: document.getElementById('evo-topic').value.trim(),
+        useWebSearch: document.getElementById('evo-web').checked,
+      }),
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) {
+      showToast(d.error || 'تعذر تنفيذ دورة التطور');
+    } else {
+      document.getElementById('evo-topic').value = '';
+      showToast('اكتملت دورة التطور: +' + d.cycle.factsAdded + ' حقائق معتمدة!');
+      loadEvolution();
+      refreshStatus();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'تنفيذ دورة تطور كاملة الآن';
+  }
+});
+
+document.getElementById('btn-consolidate').addEventListener('click', async () => {
+  const r = await fetch('/api/memory/consolidate', { method: 'POST' });
+  const d = await r.json();
+  if (d.ok) { showToast('تم توحيد الذاكرة وحذف ' + d.removed + ' عناصر مكررة أو ضعيفة.'); loadMemory(); refreshStatus(); }
 });
 
 // ---------------- RAPID LEARNING ----------------
@@ -1183,6 +1544,283 @@ document.getElementById('btn-test-all').addEventListener('click', async () => {
   const okCount = (d.results || []).filter(x => x.ok).length;
   showToast('نتيجة الفحص: ' + okCount + ' مزودات تعمل بنجاح.');
   loadProviders();
+});
+
+// ---------------- ROADMAP, HEALTH & AUTHORIZED WORKERS ----------------
+const PRIORITY_CLASS = { 'عالية': 'tag-high', 'متوسطة': 'tag-mid', 'متقدمة': 'tag-adv' };
+const STATUS_LABELS = { proposed: 'مقترح', queued: 'قيد الانتظار في التطور', implemented: 'مطبّق فعلياً' };
+const STATUS_CLASS = { proposed: 'tag', queued: 'tag tag-queued', implemented: 'tag tag-impl' };
+
+async function loadRoadmap() {
+  await Promise.all([loadHealthAndBackups(), loadSuggestions(), loadWorkers()]);
+}
+
+async function loadHealthAndBackups() {
+  try {
+    const [statusRes, backupRes] = await Promise.all([
+      fetch('/api/status'),
+      fetch('/api/backups'),
+    ]);
+    const st = await statusRes.json();
+    const bk = await backupRes.json();
+    const m = st.metrics || {};
+    const h = m.health || { score: 0, cacheEntries: 0, cacheHits: 0, total: 0, verified: 0, embedded: 0 };
+
+    document.getElementById('health-score-label').textContent = h.score + ' / 100';
+    document.getElementById('health-score-label').className = h.score >= 70 ? 'status-ok' : (h.score >= 40 ? 'status-warn' : 'status-err');
+    document.getElementById('health-bar-fill').style.width = Math.max(0, Math.min(100, h.score)) + '%';
+
+    const hm = document.getElementById('health-metrics');
+    hm.innerHTML = '';
+    const cards = [
+      ['صحة المعرفة', h.score + '%'],
+      ['مدخلات التخزين المؤقت', h.cacheEntries || 0],
+      ['إصابات التخزين المؤقت', h.cacheHits || 0],
+      ['عمليات الصيانة الذاتية', m.stats?.totalMaintenanceRuns || 0],
+    ];
+    for (const [label, val] of cards) {
+      hm.appendChild(el('div', { class: 'metric-card' }, [
+        el('div', { class: 'metric-val', text: String(val) }),
+        el('div', { class: 'metric-label', text: label }),
+      ]));
+    }
+
+    const bkList = document.getElementById('backups-list');
+    bkList.innerHTML = '';
+    if (!bk.backups || bk.backups.length === 0) {
+      bkList.appendChild(el('div', { class: 'muted', text: 'لا توجد نسخ احتياطية محفوظة بعد. اضغط «إنشاء نسخة احتياطية الآن» أو «تشغيل الصيانة الذاتية».' }));
+    } else {
+      for (const f of bk.backups) {
+        const kb = Math.max(1, Math.round((f.sizeBytes || 0) / 1024));
+        bkList.appendChild(el('div', { class: 'selftest-row' }, [
+          el('span', { class: 'mono', text: f.name }),
+          el('span', { class: 'muted', text: kb + ' KB • ' + String(f.createdAt || '').slice(0, 19).replace('T', ' ') }),
+        ]));
+      }
+    }
+  } catch {
+    showToast('تعذر تحميل بيانات الصحة والنسخ الاحتياطية');
+  }
+}
+
+document.getElementById('btn-run-maint').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-run-maint');
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/maintenance/run', { method: 'POST' });
+    const d = await r.json();
+    if (d.ok) {
+      showToast('اكتملت الصيانة: دمج ' + d.removedMemory + ' حقائق، تنظيف ' + d.prunedCache + ' مؤقتة، وحفظ نسخة احتياطية.');
+      await loadHealthAndBackups();
+      await refreshStatus();
+    }
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('btn-run-selftest').addEventListener('click', async () => {
+  const r = await fetch('/api/selftest', { method: 'POST' });
+  const d = await r.json();
+  const box = document.getElementById('selftest-results');
+  box.innerHTML = '';
+  for (const c of d.checks || []) {
+    box.appendChild(el('div', { class: 'selftest-row' }, [
+      el('strong', { text: c.name }),
+      el('span', { class: c.ok ? 'status-ok' : 'status-err', text: (c.ok ? 'ناجح' : 'فشل') + ' — ' + (c.detail || '') }),
+    ]));
+  }
+  showToast('نتيجة الفحص الذاتي: ' + (d.passed || 0) + ' / ' + (d.total || 0));
+});
+
+document.getElementById('btn-create-backup').addEventListener('click', async () => {
+  const r = await fetch('/api/backups/create', { method: 'POST' });
+  const d = await r.json();
+  if (d.ok) {
+    showToast('تم حفظ نسخة احتياطية جديدة: ' + d.file);
+    loadHealthAndBackups();
+  } else {
+    showToast(d.error || 'تعذر إنشاء النسخة الاحتياطية');
+  }
+});
+
+document.getElementById('btn-clear-cache').addEventListener('click', async () => {
+  const r = await fetch('/api/cache/clear', { method: 'POST' });
+  const d = await r.json();
+  if (d.ok) {
+    showToast('تم مسح ' + d.removed + ' إجابات من التخزين المؤقت الدلالي.');
+    loadHealthAndBackups();
+  }
+});
+
+async function loadSuggestions() {
+  const category = document.getElementById('sugg-category').value;
+  const status = document.getElementById('sugg-status').value;
+  try {
+    const r = await fetch('/api/suggestions?category=' + encodeURIComponent(category) + '&status=' + encodeURIComponent(status));
+    const d = await r.json();
+    const list = document.getElementById('suggestions-list');
+    list.innerHTML = '';
+    const items = d.items || [];
+    document.getElementById('sugg-count-label').textContent = 'المعروض: ' + items.length + ' اقتراح';
+    if (!items.length) {
+      list.appendChild(el('div', { class: 'empty-state', text: 'لا توجد اقتراحات مطابقة لهذه التصفية.' }));
+      return;
+    }
+    for (const s of items) {
+      const actionBtn = s.status === 'proposed'
+        ? el('button', {
+            type: 'button',
+            class: 'act-btn',
+            text: 'إضافة لخطة التطور',
+            onclick: async () => {
+              const res = await fetch('/api/suggestions/' + encodeURIComponent(s.id) + '/queue', { method: 'POST' });
+              if (res.ok) {
+                showToast('تمت إضافة الاقتراح إلى طابور التطور والتعلم الذاتي.');
+                loadSuggestions();
+                refreshStatus();
+              }
+            },
+          })
+        : null;
+
+      list.appendChild(el('div', { class: 'item-card' + (s.status === 'implemented' ? ' verified' : '') }, [
+        el('div', { class: 'item-header' }, [
+          el('div', { class: 'row-wrap' }, [
+            el('span', { class: STATUS_CLASS[s.status] || 'tag', text: STATUS_LABELS[s.status] || s.status }),
+            el('span', { class: 'tag ' + (PRIORITY_CLASS[s.priority] || ''), text: 'أولوية ' + (s.priority || 'متوسطة') }),
+            el('span', { class: 'tag', text: s.category }),
+            s.aiGenerated ? el('span', { class: 'tag tag-mid', text: 'مولّد بالذكاء الاصطناعي' }) : null,
+          ]),
+          actionBtn,
+        ]),
+        el('div', { style: 'font-weight:700;margin-bottom:4px;color:#eaf3ff', text: s.title }),
+        el('div', { class: 'muted', text: s.description }),
+      ]));
+    }
+  } catch {
+    showToast('تعذر تحميل خارطة الطريق والاقتراحات');
+  }
+}
+
+document.getElementById('btn-sugg-refresh').addEventListener('click', loadSuggestions);
+document.getElementById('sugg-category').addEventListener('change', loadSuggestions);
+document.getElementById('sugg-status').addEventListener('change', loadSuggestions);
+
+document.getElementById('btn-sugg-generate').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-sugg-generate');
+  btn.disabled = true;
+  btn.textContent = 'جاري توليد اقتراحات...';
+  try {
+    const focus = document.getElementById('sugg-focus').value.trim();
+    const r = await fetch('/api/suggestions/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ focus }),
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) {
+      showToast(d.error || 'تعذر توليد الاقتراحات (تأكد من ربط GEMINI_API_KEY في Settings > Secrets)');
+    } else {
+      document.getElementById('sugg-focus').value = '';
+      showToast('تمت إضافة ' + d.added + ' اقتراحات جديدة إلى خارطة الطريق!');
+      loadSuggestions();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'توليد اقتراحات جديدة بالذكاء الاصطناعي';
+  }
+});
+
+async function loadWorkers() {
+  try {
+    const r = await fetch('/api/workers');
+    const d = await r.json();
+    const wList = document.getElementById('workers-list');
+    wList.innerHTML = '';
+    if (!d.workers || d.workers.length === 0) {
+      wList.appendChild(el('div', { class: 'muted', text: 'لا يوجد عمّال مسجلون بعد.' }));
+    } else {
+      for (const w of d.workers) {
+        const delBtn = el('button', {
+          type: 'button',
+          class: 'act-btn bad',
+          text: 'إزالة',
+          onclick: async () => {
+            const res = await fetch('/api/workers/' + w.id, { method: 'DELETE' });
+            if (res.ok) { showToast('تمت إزالة العامل.'); loadWorkers(); }
+          },
+        });
+        wList.appendChild(el('div', { class: 'selftest-row' }, [
+          el('div', {}, [
+            el('strong', { text: w.name }),
+            el('span', { class: 'muted', text: ' [' + w.role + ']' + (w.endpoint ? ' • ' + w.endpoint : '') }),
+          ]),
+          delBtn,
+        ]));
+      }
+    }
+
+    const tList = document.getElementById('tasks-list');
+    tList.innerHTML = '';
+    if (!d.tasks || d.tasks.length === 0) {
+      tList.appendChild(el('div', { class: 'muted', text: 'طابور المهام فارغ حالياً.' }));
+    } else {
+      for (const t of d.tasks) {
+        tList.appendChild(el('div', { class: 'selftest-row' }, [
+          el('div', {}, [
+            el('strong', { text: t.title }),
+            el('span', { class: 'muted', text: ' [' + t.kind + ']' }),
+          ]),
+          el('span', { class: 'tag tag-queued', text: t.status }),
+        ]));
+      }
+    }
+  } catch {
+    showToast('تعذر تحميل قائمة العمّال');
+  }
+}
+
+document.getElementById('btn-add-worker').addEventListener('click', async () => {
+  const name = document.getElementById('worker-name').value.trim();
+  const role = document.getElementById('worker-role').value;
+  const endpoint = document.getElementById('worker-endpoint').value.trim();
+  if (!name) { showToast('اكتب اسم العامل أولاً'); return; }
+  const r = await fetch('/api/workers', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, role, endpoint }),
+  });
+  const d = await r.json();
+  if (d.ok) {
+    document.getElementById('worker-name').value = '';
+    document.getElementById('worker-endpoint').value = '';
+    showToast('تم تسجيل العامل المصرّح به بنجاح.');
+    loadWorkers();
+  } else {
+    showToast(d.error || 'تعذر تسجيل العامل');
+  }
+});
+
+document.getElementById('btn-add-task').addEventListener('click', async () => {
+  const title = document.getElementById('task-title').value.trim();
+  const kind = document.getElementById('task-kind').value;
+  const payload = document.getElementById('task-payload').value.trim();
+  if (!title) { showToast('اكتب عنوان المهمة أولاً'); return; }
+  const r = await fetch('/api/workers/tasks', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, kind, payload }),
+  });
+  const d = await r.json();
+  if (d.ok) {
+    document.getElementById('task-title').value = '';
+    document.getElementById('task-payload').value = '';
+    showToast('تمت إضافة المهمة إلى طابور التنفيذ.');
+    loadWorkers();
+  } else {
+    showToast(d.error || 'تعذر إضافة المهمة');
+  }
 });
 
 refreshStatus();
