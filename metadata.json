@@ -1,0 +1,7 @@
+{
+  "name": "OMNI_ENGINE",
+  "description": "Unified Arabic-first multi-agent AI engine with persistent semantic memory, Google Search grounding, autonomous rapid learning cycles, and multi-provider failover.",
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
